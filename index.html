@@ -391,6 +391,14 @@ footer a { color: var(--accent); word-break: break-all; }
   function start() {
     var bar = document.getElementById("kit-bar"); if (!bar) return;
     var slot = document.getElementById("kit-slot");
+    // "All tools": came here from the class site (Home, Biology or Marine Biology)? go back to that same page
+    var homeLink = bar.querySelector(".kit-home");
+    if (homeLink) homeLink.addEventListener("click", function (e) {
+      try {
+        var ref = document.referrer ? new URL(document.referrer) : null;
+        if (ref && ref.host === location.host && /^\/(biology\/|marine-biology\/)?(index\.html)?$/.test(ref.pathname) && history.length > 1) { e.preventDefault(); history.back(); }
+      } catch (x) {}
+    });
     document.getElementById("kit-edit").href = "https://github.com/avilaja-schs/" + bar.getAttribute("data-repo") + "/edit/main/index.html";
     // move the tool's own controls into the bar; their click handlers come along with them
     (bar.getAttribute("data-adopt") || "").split(/\s+/).forEach(function (entry) {
