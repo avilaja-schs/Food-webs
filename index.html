@@ -2997,13 +2997,13 @@ function showPrepMsg() {
 }
 // Draw the certificate picture (same look as the Population Detective certificate).
 // Fixed light colors so it looks right pasted into a white Google Doc, even in dark mode.
-/* ===== SCORE SEND v1: sends a passed TEST PREP score to Ms. Avila's "Lab Scores" Google Sheet =====
+/* ===== SCORE SEND v1: sends a passed TEST PREP score to Mr. Avila's "Lab Scores" Google Sheet =====
    Same block in every lab. Script: avilaja-schs.github.io/score-collector/Code.gs. Empty SCORE_URL = off. */
 const SCORE_URL = "https://script.google.com/macros/s/AKfycbyFOV0OlzPiZmMu5gMMnLqyZscgHeC-K8kNRB_ZsZn-WK4lV8WggdrLVcJ9ySfq_rukEA/exec";
 const SCORE_SEND_T = {
-  en:{sending:"Sending your score to Ms. Avila…", sent:"✓ Score sent to Ms. Avila.", fail:"Could not send your score. Copy your certificate into your Google Doc instead."},
-  es:{sending:"Enviando tu puntaje a la Sra. Avila…", sent:"✓ Puntaje enviado a la Sra. Avila.", fail:"No se pudo enviar tu puntaje. Copia tu certificado en tu Google Doc."},
-  vi:{sending:"Đang gửi điểm cho cô Avila…", sent:"✓ Đã gửi điểm cho cô Avila.", fail:"Không gửi được điểm. Hãy dán giấy chứng nhận vào Google Doc của bạn."},
+  en:{sending:"Sending your score to Mr. Avila…", sent:"✓ Score sent to Mr. Avila.", fail:"Could not send your score. Copy your certificate into your Google Doc instead."},
+  es:{sending:"Enviando tu puntaje al Sr. Avila…", sent:"✓ Puntaje enviado al Sr. Avila.", fail:"No se pudo enviar tu puntaje. Copia tu certificado en tu Google Doc."},
+  vi:{sending:"Đang gửi điểm cho thầy Avila…", sent:"✓ Đã gửi điểm cho thầy Avila.", fail:"Không gửi được điểm. Hãy dán giấy chứng nhận vào Google Doc của bạn."},
 };
 // o = {lab, name, period, score, total, lang}; pass = the object for this passed test (sent once per pass + name);
 // afterEl = element the status line goes right after.
