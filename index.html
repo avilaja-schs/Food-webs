@@ -2980,6 +2980,7 @@ function renderPrepDone() {
   $("prep-again").addEventListener("click", startPrep);
   $("prep-copy").addEventListener("click", () => {
     if (!state.prepName) { p.msg = { key: "certNeedName" }; showPrepMsg(); n.focus(); return; }
+    sendLabScore({lab:"Food Web Detective", name:state.prepName, period:state.prepPeriod, score:p.results.filter(Boolean).length, total:p.results.length, lang:state.lang}, p, $("prep-cert-box"));
     const canvas = prepCertCanvas();
     const show = (key) => { p.msg = { key, url: canvas.toDataURL("image/png") }; showPrepMsg(); };
     try {
@@ -2996,6 +2997,32 @@ function showPrepMsg() {
 }
 // Draw the certificate picture (same look as the Population Detective certificate).
 // Fixed light colors so it looks right pasted into a white Google Doc, even in dark mode.
+/* ===== SCORE SEND v1: sends a passed TEST PREP score to Ms. Avila's "Lab Scores" Google Sheet =====
+   Same block in every lab. Script: avilaja-schs.github.io/score-collector/Code.gs. Empty SCORE_URL = off. */
+const SCORE_URL = "https://script.google.com/macros/s/AKfycbyFOV0OlzPiZmMu5gMMnLqyZscgHeC-K8kNRB_ZsZn-WK4lV8WggdrLVcJ9ySfq_rukEA/exec";
+const SCORE_SEND_T = {
+  en:{sending:"Sending your score to Ms. Avila…", sent:"✓ Score sent to Ms. Avila.", fail:"Could not send your score. Copy your certificate into your Google Doc instead."},
+  es:{sending:"Enviando tu puntaje a la Sra. Avila…", sent:"✓ Puntaje enviado a la Sra. Avila.", fail:"No se pudo enviar tu puntaje. Copia tu certificado en tu Google Doc."},
+  vi:{sending:"Đang gửi điểm cho cô Avila…", sent:"✓ Đã gửi điểm cho cô Avila.", fail:"Không gửi được điểm. Hãy dán giấy chứng nhận vào Google Doc của bạn."},
+};
+// o = {lab, name, period, score, total, lang}; pass = the object for this passed test (sent once per pass + name);
+// afterEl = element the status line goes right after.
+async function sendLabScore(o, pass, afterEl){
+  if (!SCORE_URL || !o.name || !afterEl) return;
+  const L = SCORE_SEND_T[o.lang] || SCORE_SEND_T.en, key = o.name + "|" + o.period;
+  let msg = document.getElementById("score-send-msg");
+  if (!msg){ msg = document.createElement("p"); msg.id = "score-send-msg"; msg.setAttribute("role","status");
+    msg.style.cssText = "margin:.5rem 0;font-weight:700;"; }
+  if (msg.previousElementSibling !== afterEl) afterEl.insertAdjacentElement("afterend", msg);
+  if (pass && pass.__scoreSent === key){ msg.textContent = L.sent; return; }
+  msg.textContent = L.sending;
+  try {
+    await fetch(SCORE_URL, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body: JSON.stringify({lab:o.lab, name:o.name, period:o.period || "", score:o.score, total:o.total, passed:true, lang:o.lang || "en"})});
+    if (pass) pass.__scoreSent = key; msg.textContent = L.sent;
+  } catch (e) { msg.textContent = L.fail; }
+}
+/* ===== SCORE SEND v1 END ===== */
 function prepCertCanvas() {
   const t = tx(), p = state.prep, W = 1600, H = 1000, c = document.createElement("canvas");
   c.width = W; c.height = H;
